@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: credbuddy-db
+    environment:
+      POSTGRES_DB: credbuddy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./supabase/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - credbuddy-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: credbuddy-backend
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/credbuddy
+      FRONTEND_URL: http://localhost:5173
+      # JWT_SECRET_KEY is REQUIRED - it must be set in .env (no default).
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    networks:
+      - credbuddy-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: credbuddy-frontend
+    environment:
+      # Browser calls go through nginx which proxies /api -> backend:8000
+      VITE_API_URL: /api
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - credbuddy-network
+
+volumes:
+  postgres_data:
+  uploads_data:
+
+networks:
+  credbuddy-network:
+    driver: bridge

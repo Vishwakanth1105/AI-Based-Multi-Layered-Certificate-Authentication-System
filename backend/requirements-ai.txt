@@ -1,0 +1,11 @@
+# Optional AI/OCR stack - install only if you want working verification:
+#   pip install -r requirements-ai.txt
+# Also requires the Tesseract OCR engine and Poppler on the system.
+pytesseract==0.3.10
+pdf2image==1.16.3
+Pillow==10.1.0
+opencv-python==4.8.1.78
+scikit-learn==1.3.2
+pandas==2.1.3
+numpy==1.26.2
+joblib==1.3.2

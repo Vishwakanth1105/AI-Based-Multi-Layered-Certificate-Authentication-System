@@ -1,0 +1,39 @@
+{
+  "project_name": "credbuddy",
+  "database": {
+    "version": "15",
+    "port": 5432,
+    "timezone": "UTC"
+  },
+  "api": {
+    "port": 54321,
+    "max_rows": 1000
+  },
+  "auth": {
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": [],
+    "jwt_expiry": 3600,
+    "enable_signup": true,
+    "email_confirm_required": false,
+    "password_min_length": 8
+  },
+  "storage": {
+    "file_size_limit": "10MB",
+    "buckets": [
+      {
+        "name": "certificates",
+        "public": false,
+        "allowed_mime_types": [
+          "application/pdf",
+          "image/jpeg",
+          "image/jpg",
+          "image/png"
+        ],
+        "file_size_limit": "10MB"
+      }
+    ]
+  },
+  "realtime": {
+    "enabled": false
+  }
+}
